@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+.claude/settings.local.json
+CLAUDE.local.md
 
 # runtime output
 audit_log.jsonl

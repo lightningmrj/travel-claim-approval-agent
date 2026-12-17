@@ -78,6 +78,10 @@ Always run in **offline mode** (`AGENT_MODE=offline`). You do not have a Groq ke
 - Never lower the test count, delete a test, or weaken an assertion.
 - No secrets anywhere: no keys in code, docs, examples or outputs.
 
+## Agent tooling
+
+See `docs/AI_ASSISTED_DEVELOPMENT.md` for the Claude Code and Codex setup. Tool folders add tool-specific config only; they must not repeat or contradict this file.
+
 ## Where the plan is
 
 `docs/PLAN.md` lists every PR with its scope and acceptance criteria. Do the PR you are asked to do, nothing more.

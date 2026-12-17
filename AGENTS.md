@@ -73,15 +73,15 @@ Always run in **offline mode** (`AGENT_MODE=offline`). You do not have a Groq ke
 - One task = one branch = one PR. Never push to `main`.
 - Branch and PR title use Conventional Commits, for example `chore: add requirements and env example`.
 - Fill in `.github/pull_request_template.md` (once it exists): what changed, why, how you tested it, and the checklist.
-- Keep PRs small. Do only what the task in `docs/PLAN.md` asks. If you notice something else, write it under
+- Keep PRs small. Do only what the task in the prompt asks. If you notice something else, write it under
   "Follow-ups" in the PR description instead of fixing it.
 - Never lower the test count, delete a test, or weaken an assertion.
 - No secrets anywhere: no keys in code, docs, examples or outputs.
 
 ## Agent tooling
 
-See `docs/AI_ASSISTED_DEVELOPMENT.md` for the Claude Code and Codex setup. Tool folders add tool-specific config only; they must not repeat or contradict this file.
+`.claude/` (Claude Code) and `.codex/` + `.agents/skills/` (Codex) hold tool-specific config only; they must not repeat or contradict this file.
 
 ## Where the plan is
 
-`docs/PLAN.md` lists every PR with its scope and acceptance criteria. Do the PR you are asked to do, nothing more.
+Each task prompt states its scope and acceptance criteria. Do that task, nothing more.

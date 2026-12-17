@@ -18,7 +18,8 @@ Open `jaymeetpatel.ipynb`. The full README is inside the notebook.
 | Dashboard | `## Dashboard` |
 | Tests + tool-use / consistency / boundary evals | Section 13 (50+ tests) |
 | CI | `.github/workflows/notebook.yml` |
-| AI coding-agent setup | `docs/AI_ASSISTED_DEVELOPMENT.md` |
+| AI coding-agent setup | `.claude/`, `.codex/`, `.agents/skills/` |
+| Architecture walkthrough | `docs/AGENT_ARCHITECTURE.md` |
 
 ## Quick start
 

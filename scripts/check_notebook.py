@@ -30,7 +30,10 @@ EXPECTED_RESULTS = {
     "CLM-005": ("MANUAL_REVIEW", Decimal("0.00"), Decimal("0.00")),
 }
 
+MIN_TEST_COUNT = 55
+BOUNDARY_CASE_COUNT = 20
 TEST_COUNT_PATTERN = re.compile(r"(?<!\d)(\d+)\s+of\s+(\d+)\s+tests\s+passed\b")
+BOUNDARY_ACCURACY_PATTERN = re.compile(r"Boundary eval accuracy:\s*(\d+)\s+of\s+(\d+)\s+\((\d+)%\)")
 TWO_DECIMAL_PLACES = Decimal("0.01")
 
 
@@ -107,7 +110,7 @@ def check_for_errors(outputs: list[tuple[int, dict[str, object]]]) -> None:
 
 
 def check_test_count(outputs: list[tuple[int, dict[str, object]]]) -> tuple[int, int]:
-    """Require a passing test-count line with at least 34 tests."""
+    """Require a passing test-count line with at least the committed test count."""
 
     matches: list[tuple[int, int, int]] = []
     for cell_index, output in outputs:
@@ -118,10 +121,24 @@ def check_test_count(outputs: list[tuple[int, dict[str, object]]]) -> tuple[int,
     for cell_index, passed, total in matches:
         if passed != total:
             fail(f"cell {cell_index} reports {passed} of {total} tests passed")
-        if total < 34:
-            fail(f"cell {cell_index} reports only {total} tests; at least 34 are required")
+        if total < MIN_TEST_COUNT:
+            fail(f"cell {cell_index} reports only {total} tests; at least {MIN_TEST_COUNT} are required")
     _, passed, total = matches[-1]
     return passed, total
+
+
+def check_boundary_accuracy(outputs: list[tuple[int, dict[str, object]]]) -> None:
+    """Require the offline boundary eval to report every case as correct."""
+
+    matches: list[tuple[int, int, int, int]] = []
+    for cell_index, output in outputs:
+        for match in BOUNDARY_ACCURACY_PATTERN.finditer(output_text(output)):
+            matches.append((cell_index, int(match.group(1)), int(match.group(2)), int(match.group(3))))
+    if not matches:
+        fail("boundary eval accuracy line was not found; expected 'Boundary eval accuracy: 20 of 20 (100%)'")
+    cell_index, correct, total, percent = matches[-1]
+    if total != BOUNDARY_CASE_COUNT or correct != total or percent != 100:
+        fail(f"cell {cell_index} reports boundary eval accuracy {correct} of {total} ({percent}%); expected {BOUNDARY_CASE_COUNT} of {BOUNDARY_CASE_COUNT} (100%)")
 
 
 def parse_final_results(document: dict[str, object]) -> list[object]:
@@ -248,6 +265,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     document = load_notebook(notebook_path)
     outputs = notebook_outputs(document)
     check_for_errors(outputs)
+    check_boundary_accuracy(outputs)
     passed, total = check_test_count(outputs)
     results = parse_final_results(document)
     check_results(results)

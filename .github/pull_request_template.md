@@ -13,7 +13,7 @@
 ## Checklist:
 
 - [ ] notebook runs offline top to bottom
-- [ ] 34/34 tests pass
+- [ ] 55/55 tests pass
 - [ ] the 5 expected results are unchanged
 - [ ] no secrets
 - [ ] no new frameworks or layers

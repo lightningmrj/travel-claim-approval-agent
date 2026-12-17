@@ -37,7 +37,7 @@ The agent reads a travel claim, checks it against a fixed policy (rule ids `POL-
 - Section 9: hash-chained audit log (`audit_log.jsonl`), metrics, optional LangSmith tracing.
 - Section 12: human review with LangGraph `interrupt` + checkpointer.
 - `## Dashboard`: tables, charts and a small review form (ipywidgets).
-- Section 13: 34 tests plus evals (tool-use recall, repeat-run consistency).
+- Section 13: 55 tests plus evals (tool-use recall, repeat-run consistency, policy boundary cases).
 
 ## Expected results (offline mode). These must never change unless a task says so.
 

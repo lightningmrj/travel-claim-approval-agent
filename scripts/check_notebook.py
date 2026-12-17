@@ -219,15 +219,32 @@ def check_dashboard_image(notebook_path: Path) -> None:
         fail(f"dashboard image was not created next to the notebook: {image_path}")
 
 
+def write_results(results: list[object], output_path: Path) -> None:
+    """Write validated final results as a portable JSON artifact."""
+
+    try:
+        output_path.write_text(
+            json.dumps(results, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except OSError as exc:
+        fail(f"could not write results artifact {output_path}: {exc}")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run all notebook acceptance checks."""
 
     arguments = list(sys.argv[1:] if argv is None else argv)
-    if len(arguments) != 1:
-        print("Usage: python scripts/check_notebook.py EXECUTED_NOTEBOOK", file=sys.stderr)
+    if len(arguments) not in (1, 3) or (len(arguments) == 3 and arguments[1] != "--write-results"):
+        print(
+            "Usage: python scripts/check_notebook.py EXECUTED_NOTEBOOK "
+            "[--write-results RESULTS_JSON]",
+            file=sys.stderr,
+        )
         return 2
 
     notebook_path = Path(arguments[0])
+    results_path = Path(arguments[2]) if len(arguments) == 3 else None
     document = load_notebook(notebook_path)
     outputs = notebook_outputs(document)
     check_for_errors(outputs)
@@ -235,6 +252,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     results = parse_final_results(document)
     check_results(results)
     check_dashboard_image(notebook_path)
+    if results_path is not None:
+        write_results(results, results_path)
     print(f"check_notebook: PASS: {passed} of {total} tests passed; 5 results validated; dashboard image present")
     return 0
 

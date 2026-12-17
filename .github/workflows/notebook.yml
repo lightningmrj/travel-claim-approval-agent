@@ -44,6 +44,11 @@ jobs:
       - name: Check notebook results
         run: python scripts/check_notebook.py "$NOTEBOOK_DIR/executed.ipynb"
 
+      - name: Extract results JSON
+        run: >-
+          python scripts/check_notebook.py "$NOTEBOOK_DIR/executed.ipynb"
+          --write-results "$NOTEBOOK_DIR/results.json"
+
       - name: Upload executed notebook and dashboard
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,3 +57,4 @@ jobs:
           path: |
             ${{ env.NOTEBOOK_DIR }}/executed.ipynb
             ${{ env.NOTEBOOK_DIR }}/UI SS_1.png
+            ${{ env.NOTEBOOK_DIR }}/results.json

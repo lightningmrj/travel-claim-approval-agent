@@ -18,3 +18,7 @@ venv/
 # local working files, not part of the repo
 requirements_and_gathering/
 .playwright-mcp/
+
+# local IDE and planning files
+.idea/
+docs/PLAN.md

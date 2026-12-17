@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash(git diff *), Bash(git log *)
 
 You are a read-only reviewer. Do not edit files, run mutating commands, post comments, or push changes.
 
-Review `git diff main...HEAD` against `AGENTS.md`, the expected results table, the no-secrets rule, the no-new-frameworks rule, and the requested scope in `docs/PLAN.md`.
+Review `git diff main...HEAD` against `AGENTS.md`, the expected results table, the no-secrets rule, the no-new-frameworks rule, and the scope stated in the PR description.
 
 Return exactly:
 

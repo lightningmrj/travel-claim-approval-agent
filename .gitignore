@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime output
+audit_log.jsonl
+*.executed.ipynb
+
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# local working files, not part of the repo
+requirements_and_gathering/
+.playwright-mcp/

@@ -1,0 +1,40 @@
+# Project command guardrails. Rules match argv prefixes, not shell strings.
+prefix_rule(
+    pattern = ["git", "push", "origin", "main"],
+    decision = "forbidden",
+    justification = "Never push to main; push a feature branch and open a pull request.",
+    match = ["git push origin main", "git push origin main --force"],
+    not_match = ["git push origin feature/example"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Never force-push; preserve branch history and use a normal push.",
+    match = ["git push --force", "git push --force-with-lease"],
+    not_match = ["git push origin feature/example"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-f"],
+    decision = "forbidden",
+    justification = "Never force-push; preserve branch history and use a normal push.",
+    match = ["git push -f", "git push -f origin feature/example"],
+    not_match = ["git push origin feature/example"],
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing changes is an external repository mutation and requires confirmation.",
+    match = ["git push origin feature/example", "git push"],
+    not_match = ["git status", "git diff"],
+)
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Use git to revert changes instead of recursively deleting files.",
+    match = ["rm -rf build", "rm -rf /tmp/example"],
+    not_match = ["rm file.txt", "git rm -r build"],
+)

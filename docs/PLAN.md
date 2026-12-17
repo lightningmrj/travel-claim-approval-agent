@@ -165,6 +165,23 @@ Commit `jaymeetpatel.ipynb` and `UI SS_1.png`. Don't commit `audit_log.jsonl` or
 
 ---
 
+## PR 11 — Colab instructions and Colab Secrets support
+
+**Branch:** `docs/colab-instructions`
+**Title:** `docs: add Colab run instructions and read the key from Colab Secrets`
+
+**Change only these three things:**
+1. Code cell 3 (settings): before `has_key` is computed, if `"google.colab"` is in `sys.modules` and the key variable for `LLM_PROVIDER` (`KEY_VARS`) is not set, read it with `google.colab.userdata.get(...)` into `os.environ`. Any exception is ignored, so a missing secret or no access means offline mode. Add `import sys`.
+2. README cell: add a `### Run in Google Colab` subsection right after `### Setup` (open from the badge or URL, optional `GROQ_API_KEY` secret, Run all, what to watch, the Dashboard form, the Files panel, troubleshooting). Keep it under 25 lines.
+3. `docs/PLAN.md`: this entry.
+
+**Acceptance:**
+- `55 of 55 tests passed`
+- the five results match the expected results table
+- the diff touches only code cell 3, the README cell and `docs/PLAN.md`
+
+---
+
 ## Release
 
 After PR 4 is merged, tag `v1.0.0` on `main`. Write the GitHub release notes from the merged PR titles.

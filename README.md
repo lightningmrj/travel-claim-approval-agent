@@ -1,3 +1,5 @@
+[![notebook](https://github.com/lightningmrj/travel-claim-approval-agent/actions/workflows/notebook.yml/badge.svg)](https://github.com/lightningmrj/travel-claim-approval-agent/actions/workflows/notebook.yml)
+
 # Travel Reimbursement Approval Agent
 
 This notebook evaluates travel claims against policy and returns a structured approval decision.
